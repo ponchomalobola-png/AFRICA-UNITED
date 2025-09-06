@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Submit Literature | Africa United</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fffef5;
+    }
+
+    header, footer {
+      background-color: #004d00;
+      color: white;
+      padding: 1em 2em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-logo img {
+      height: 3em;
+      border-radius: 50%;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1em;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 2em auto;
+      padding: 1em;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      text-align: center;
+      color: #006400;
+      margin-bottom: 1em;
+    }
+
+    label {
+      display: block;
+      margin-top: 1em;
+      font-weight: bold;
+      color: #006400;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.8em;
+      margin-top: 0.5em;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    button {
+      margin-top: 2em;
+      background-color: #ffcc00;
+      color: #006400;
+      padding: 0.8em 1.4em;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #e6b800;
+    }
+
+    footer p {
+      margin: 0 auto;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-logo"><a href="index.html"><img src="logo.jpeg" alt="Africa United Logo" /></a></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="african-literature.html">Literature</a></li>
+        <li><a href="african-literature.html">African Literature</a></li>
+        <li><a href="edit-profile.html">Edit Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>✍️ Submit Your Literature</h2>
+    <form id="literatureForm">
+      <label for="title">Title</label>
+      <input type="text" id="title" required />
+
+      <label for="author">Author Name</label>
+      <input type="text" id="author" required />
+
+      <label for="genre">Genre</label>
+      <select id="genre" required>
+        <option value="">Select genre</option>
+        <option value="Poetry">Poetry</option>
+        <option value="Short Story">Short Story</option>
+        <option value="Essay">Essay</option>
+        <option value="Reflection">Reflection</option>
+        <option value="Folklore">Folklore</option>
+      </select>
+
+      <label for="excerpt">Excerpt or Summary</label>
+      <textarea id="excerpt" rows="5" required></textarea>
+
+      <button type="submit">Publish</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 Africa United. Celebrating stories, voices, and pride across the continent.</p>
+  </footer>
+
+  <script>
+    document.getElementById('literatureForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const submission = {
+        title: document.getElementById('title').value.trim(),
+        author: document.getElementById('author').value.trim(),
+        genre: document.getElementById('genre').value,
+        excerpt: document.getElementById('excerpt').value.trim(),
+        timestamp: new Date().toISOString()
+      };
+
+      const existing = JSON.parse(localStorage.getItem('africanLiterature')) || [];
+      existing.push(submission);
+      localStorage.setItem('africanLiterature', JSON.stringify(existing));
+
+      alert("✅ Your literature has been published!");
+      window.location.href = "african-literature.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+:root {
+  --bg: #fefefe;
+  --text: #222;
+  --accent: #006400;
+  --input-bg: #fff;
+  --border: #ccc;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1em;
+  box-sizing: border-box;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark {
+  --bg: #121212;
+  --text: #eee;
+  --accent: #00cc66;
+  --input-bg: #1e1e1e;
+  --border: #444;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 2em;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  background-color: var(--input-bg);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.auth-container h2 {
+  margin-bottom: 0.2em;
+  color: var(--accent);
+  font-size: 1.8em;
+}
+
+.subtitle {
+  margin-bottom: 1.5em;
+  color: var(--text);
+  font-size: 1em;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.8em;
+  margin-bottom: 1em;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1em;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.password-group {
+  position: relative;
+}
+
+.password-group button {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  background: none;
+  border: none;
+  font-size: 1.2em;
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5em;
+  font-size: 0.9em;
+  margin-bottom: 1em;
+  color: var(--text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  justify-content: center;
+}
+
+.actions button {
+  flex: 1 1 45%;
+  padding: 0.8em;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  animation: pulse 2s infinite;
+}
+
+.actions button:hover {
+  background-color: #004d00;
+  animation: fade 0.3s ease-in-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fade {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+.social-login {
+  margin-top: 1.5em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  justify-content: center;
+}
+
+.social-login button {
+  flex: 1 1 45%;
+  padding: 0.8em;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  height: 48px;
+}
+
+.social-login button:hover {
+  transform: scale(1.05);
+}
+
+.social-login img {
+  height: 32px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9em;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.message {
+  margin-top: 1em;
+  color: #c00;
+  font-size: 0.9em;
+}
+
+#splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  animation: fadeOut 2s ease forwards;
+  animation-delay: 2s;
+}
+
+#splash img {
+  width: 150px;
+  height: auto;
+  animation: bounce 2s ease-in-out;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: white;
+  padding: 0.8em 1.2em;
+  border-radius: 6px;
+  font-size: 0.9em;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  animation: slideUp 0.5s ease, fadeOutToast 3s ease 2s forwards;
+  z-index: 99;
+}
+
+@keyframes slideUp {
+  from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+  to { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+
+@keyframes fadeOutToast {
+  to { opacity: 0; visibility: hidden; }
+}
+.region-label {
+  display: block;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  font-weight: bold;
+  color: #006400;
+  font-size: 1em;
+}
+
+.region-select {
+  width: 100%;
+  padding: 0.8em;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1em;
+  background-color: #fff;
+  appearance: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  transition: border 0.2s ease;
+}
+
+.region-select:focus {
+  border-color: #006400;
+  outline: none;
+}

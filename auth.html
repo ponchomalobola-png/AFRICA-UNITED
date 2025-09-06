@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Join Movement | Africa United</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="hubs.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #fffef5, #fdf6e3);
+      margin: 0;
+      padding: 0;
+    }
+
+    .main-nav {
+      background-color: #004d00;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1em 2em;
+      flex-wrap: wrap;
+    }
+
+    .nav-logo-img {
+      height: 9em;
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.2em;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .auth-banner {
+      background: linear-gradient(to right, #006400, #228B22);
+      color: white;
+      padding: 3em 1.5em;
+      text-align: center;
+      border-bottom: 6px solid #ffcc00;
+    }
+
+    .auth-banner h2 {
+      font-size: 2.5em;
+      margin-bottom: 0.5em;
+    }
+
+    .auth-banner p {
+      font-size: 1.1em;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .auth-form {
+      background: white;
+      margin: 2em auto;
+      padding: 2em;
+      max-width: 500px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.05);
+    }
+
+    .auth-form label {
+      display: block;
+      margin-bottom: 0.5em;
+      font-weight: bold;
+      color: #006400;
+    }
+
+    .auth-form input,
+    .auth-form select {
+      width: 100%;
+      padding: 0.8em;
+      margin-bottom: 1.2em;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    .auth-form button {
+      background-color: #ffcc00;
+      color: #006400;
+      padding: 0.8em 1.4em;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .auth-form button:hover {
+      background-color: #e6b800;
+    }
+
+    .main-footer {
+      background-color: #004d00;
+      color: white;
+      text-align: center;
+      padding: 2em;
+      font-size: 0.9em;
+      margin-top: 3em;
+    }
+  </style>
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="nav-logo">
+      <a href="index.html">
+        <img src="logo.jpeg" alt="Africa United Logo" class="nav-logo-img" />
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="regional-hubs.html">Regional Hubs</a></li>
+      <li><a href="trending-discussions.html">Discussions</a></li>
+    </ul>
+  </nav>
+
+  <section class="auth-banner">
+    <h2>Join the Movement</h2>
+    <p>Create your Africa United account and start publishing, reacting, and connecting across the continent.</p>
+  </section>
+
+  <section class="auth-form">
+    <form id="signupForm">
+      <label for="username">Create Username</label>
+      <input type="text" id="username" required />
+
+      <label for="password">Create Password</label>
+      <input type="password" id="password" required />
+
+      <label for="region">Select Region</label>
+      <select id="region" required>
+        <option value="">Choose your region</option>
+        <option value="west">West Africa</option>
+        <option value="east">East Africa</option>
+        <option value="southern">Southern Africa</option>
+        <option value="north">North Africa</option>
+        <option value="central">Central Africa</option>
+      </select>
+
+      <label for="country">Select Country</label>
+      <input type="text" id="country" placeholder="e.g. Nigeria, Kenya, Ghana" required />
+
+      <button type="submit">Connect</button>
+    </form>
+  </section>
+
+  <footer class="main-footer">
+    <p>© 2025 Africa United. Celebrating creativity, unity, and pride across the continent.</p>
+  </footer>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const region = document.getElementById('region').value;
+      const country = document.getElementById('country').value.trim();
+
+      if (!username || !password || !region || !country) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const user = {
+        username,
+        password,
+        region,
+        country,
+        joined: new Date().toISOString()
+      };
+
+      localStorage.setItem(`user-${username}`, JSON.stringify(user));
+      alert("✅ Account created successfully! You can now enjoy the internet.");
+      window.location.href = `${region}-africa-hub.html`;
+    });
+  </script>
+</body>
+</html>

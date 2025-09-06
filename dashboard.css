@@ -1,0 +1,93 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fefefe;
+  color: #222;
+}
+
+header {
+  background-color: #004d00;
+  color: white;
+  padding: 1.5em 2em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h2 {
+  margin: 0;
+  font-size: 1.8em;
+}
+
+button {
+  background-color: #006400;
+  color: white;
+  border: none;
+  padding: 0.6em 1em;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #004d00;
+}
+
+main {
+  padding: 2em;
+  max-width: 800px;
+  margin: auto;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 2em;
+}
+
+.intro h3 {
+  font-size: 1.5em;
+  color: #006400;
+  margin-bottom: 0.5em;
+}
+
+.intro p {
+  font-size: 1em;
+  color: #444;
+}
+
+.verified {
+  margin-top: 1em;
+  font-weight: bold;
+  color: #006400;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  margin-top: 2em;
+}
+
+.actions a {
+  display: block;
+  text-align: center;
+  padding: 1em;
+  background-color: #eee;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  color: #004d00;
+  transition: background-color 0.2s ease;
+}
+
+.actions a:hover {
+  background-color: #ddd;
+}
+
+footer {
+  text-align: center;
+  padding: 1em;
+  background-color: #eee;
+  font-size: 0.9em;
+  margin-top: 3em;
+}

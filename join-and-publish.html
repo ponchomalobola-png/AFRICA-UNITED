@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Join & Publish | Africa United</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="hubs.css" />
+  <style>
+    .publish-banner {
+      background: linear-gradient(to right, #006400, #228B22);
+      color: white;
+      padding: 3em 1.5em;
+      text-align: center;
+      border-bottom: 6px solid #ffcc00;
+    }
+
+    .publish-banner h2 {
+      font-size: 2.5em;
+      margin-bottom: 0.5em;
+    }
+
+    .publish-banner p {
+      font-size: 1.1em;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .publish-form {
+      background: white;
+      margin: 2em auto;
+      padding: 2em;
+      max-width: 800px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.05);
+    }
+
+    .publish-form label {
+      display: block;
+      margin-bottom: 0.5em;
+      font-weight: bold;
+      color: #006400;
+    }
+
+    .publish-form input,
+    .publish-form select,
+    .publish-form textarea {
+      width: 100%;
+      padding: 0.8em;
+      margin-bottom: 1.2em;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    .publish-form button {
+      background-color: #ffcc00;
+      color: #006400;
+      padding: 0.8em 1.4em;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .publish-form button:hover {
+      background-color: #e6b800;
+    }
+  </style>
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="nav-logo">
+      <a href="index.html">
+        <img src="logo.jpeg" alt="Africa United Logo" class="nav-logo-img" />
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="regional-hubs.html">Regional Hubs</a></li>
+      <li><a href="trending-discussions.html">Discussions</a></li>
+      <li><a href="profile.html">View Profile</a></li>
+    </ul>
+  </nav>
+
+  <section class="publish-banner">
+    <h2>Join & Publish</h2>
+    <p>Share your story, your art, your voice. Africa United is a platform for creators, journalists, and visionaries to publish with pride and connect across the continent.</p>
+  </section>
+
+  <section class="publish-form">
+    <form id="publishForm">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="region">Region</label>
+      <select id="region" name="region" required>
+        <option value="">Select your region</option>
+        <option value="west">West Africa</option>
+        <option value="east">East Africa</option>
+        <option value="southern">Southern Africa</option>
+        <option value="north">North Africa</option>
+        <option value="central">Central Africa</option>
+      </select>
+
+      <label for="category">Category</label>
+      <select id="category" name="category" required>
+        <option value="">Select category</option>
+        <option value="journalism">Journalism</option>
+        <option value="visual-art">Visual Art</option>
+        <option value="music">Music</option>
+        <option value="fashion">Fashion</option>
+        <option value="poetry">Poetry</option>
+        <option value="activism">Activism</option>
+      </select>
+
+      <label for="upload">Upload Your Work</label>
+      <input type="file" id="upload" name="upload" accept="image/*" required />
+
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="5" placeholder="Tell us about your work..." required></textarea>
+
+      <button type="submit">Publish Now</button>
+    </form>
+  </section>
+
+  <footer class="main-footer">
+    <p>© 2025 Africa United. Celebrating creativity, unity, and pride across the continent.</p>
+  </footer>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const region = urlParams.get('region');
+      if (region) document.getElementById('region').value = region;
+
+      const form = document.getElementById('publishForm');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const fileInput = form.upload;
+        let imagePreview = null;
+
+        if (fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          imagePreview = await toBase64(file);
+        }
+
+        const submission = {
+          name: form.name.value,
+          region: form.region.value,
+          category: form.category.value,
+          description: form.description.value,
+          timestamp: new Date().toISOString(),
+          imagePreview
+        };
+
+        const key = `submissions-${submission.region}`;
+        const existing = JSON.parse(localStorage.getItem(key)) || [];
+        existing.push(submission);
+        localStorage.setItem(key, JSON.stringify(existing));
+
+        alert("Your submission has been published to the " + submission.region + " hub!");
+        form.reset();
+        window.location.href = `${submission.region}-africa-hub.html`;
+      });
+
+      function toBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

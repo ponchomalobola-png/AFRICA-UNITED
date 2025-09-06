@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard | Africa United</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header>
+    <h2>Welcome to Africa United</h2>
+    <button <li><a href="index.html">Logout</a></li></button>
+    
+  </header>
+
+  <main>
+    <section class="intro">
+      <h3 id="userGreeting">Hello, Creator</h3>
+      <p>Your voice matters. Your story shapes the movement.</p>
+      <p id="verifiedStatus" class="verified">🔒 Email Verified</p>
+    </section>
+
+    <section class="actions">
+      <a href="profile.html">👤 View Profile</a>
+      <a href="join-and-publish.html">📝 Publish Article</a>
+      <a href="community.html">🌍 Join the Conversation</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Africa United. Identity with pride.</p>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth.js"></script>
+  <script>
+    const firebaseConfig = {
+      // Paste your Firebase config here
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    firebase.auth().onAuthStateChanged(user => {
+      if (!user) {
+        window.location.href = "auth.html";
+      } else {
+        document.getElementById("userGreeting").textContent = `Hello, ${user.displayName || "Creator"}`;
+        document.getElementById("verifiedStatus").style.display = user.emailVerified ? "block" : "none";
+      }
+    });
+
+    function logout() {
+      firebase.auth().signOut().then(() => {
+        window.location.href = "auth.html";
+      });
+    }
+  </script>
+</body>
+</html>

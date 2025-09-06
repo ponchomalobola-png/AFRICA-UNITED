@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Africa United</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash">
+    <img src="logo.jpeg" alt="Africa United Logo" class="splash-logo" />
+    <h1 class="splash-title">Africa United</h1>
+  </div>
+
+  <!-- Main Content -->
+  <div id="mainContent" style="display: none;">
+    <header>
+      <div class="branding">
+        <a href="index.html">
+          <img src="logo.jpeg" alt="Africa United Logo" class="logo" />
+        </a>
+        <span class="title">Africa United</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="creators.html">Creators</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+        <select id="languageSelect" onchange="switchLanguage(this.value)">
+          <option value="en">English</option>
+          <option value="sw">Swahili</option>
+          <option value="yo">Yoruba</option>
+          <option value="zu">Zulu</option>
+          <option value="fr">French</option>
+          <option value="ar">Arabic</option>
+        </select>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h2 id="heroTitle">Unite. Create. Empower.</h2>
+        <p id="heroText">Welcome to Africa United — a platform built for voices, stories, and pride across the continent.</p>
+        <a href="community.html"><a href="auth.html">
+  <button id="heroButton">Join the Movement</button>
+</a>
+      </section>
+
+      <section class="features">
+        <div class="feature-card">
+          <h3>🌍 Community</h3>
+          <p>Connect with creators, activists, and storytellers from every corner of Africa.</p>
+          <a href="community.html">Explore Community →</a>
+        </div>
+        <div class="feature-card">
+          <h3>🎨 Creators</h3>
+          <p>Share your work, grow your audience, and celebrate your heritage.</p>
+          <a href="african-literature.html">African Literature →</a>
+        </div>
+        <div class="feature-card">
+          <h3>📊 Dashboard</h3>
+          <p>Track your impact, earnings, and engagement in real time.</p>
+          <a href="dashboard.html">View Dashboard →</a>
+        </div>
+        <div class="feature-card">
+          <h3>⚙️ Settings</h3>
+          <p>Control your experience with multilingual tools and badge-based preferences.</p>
+          <a href="settings.html">Customize Settings →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Africa United. Built with pride, powered by community.</p>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

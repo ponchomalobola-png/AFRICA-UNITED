@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trending Discussions | Africa United</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="hubs.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #fffef5, #fdf6e3);
+      margin: 0;
+      padding: 0;
+    }
+
+    .discussion-banner {
+      background: linear-gradient(to right, #006400, #228B22);
+      color: white;
+      padding: 3em 1.5em;
+      text-align: center;
+      border-bottom: 6px solid #ffcc00;
+    }
+
+    .discussion-banner h2 {
+      font-size: 2.5em;
+      margin-bottom: 0.5em;
+    }
+
+    .discussion-banner p {
+      font-size: 1.1em;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .discussion-form {
+      background: white;
+      margin: 2em auto;
+      padding: 2em;
+      max-width: 800px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.05);
+    }
+
+    .discussion-form textarea {
+      width: 100%;
+      padding: 1em;
+      font-size: 1em;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 1em;
+    }
+
+    .discussion-form button {
+      background-color: #006400;
+      color: white;
+      padding: 0.8em 1.4em;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .discussion-feed {
+      max-width: 800px;
+      margin: 2em auto;
+      padding: 1em;
+    }
+
+    .discussion-post {
+      background: #fff8dc;
+      padding: 1em;
+      margin-bottom: 1em;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      animation: fadeInUp 0.4s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .discussion-post strong {
+      color: #006400;
+    }
+
+    .discussion-post small {
+      display: block;
+      margin-top: 0.4em;
+      color: #666;
+    }
+
+    .reactions button {
+      background: #eee;
+      border: none;
+      padding: 0.4em 0.8em;
+      margin-right: 0.4em;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    .comments input {
+      width: 100%;
+      padding: 0.6em;
+      margin-top: 0.6em;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .comments ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0.5em;
+    }
+
+    .comments li {
+      background: #f0f0f0;
+      padding: 0.5em;
+      margin-bottom: 0.4em;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+    <!-- Navigation -->
+  <nav class="main-nav">
+    <div class="nav-logo">
+      <a href="index.html">
+        <img src="logo.jpeg" alt="Africa United Logo" class="nav-logo-img" />
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="regional-hubs.html">Regional Hubs</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="settings.html">Settings</a></li>
+    </ul>
+  </nav>
+  <section class="discussion-banner">
+    <h2>Trending Discussions</h2>
+    <p>Speak your truth. Share your thoughts. Join the movement.</p>
+  </section>
+
+  <section class="discussion-form">
+    <form id="discussionForm">
+      <textarea id="postContent" rows="4" placeholder="What's on your mind?" required></textarea>
+      <button type="submit">Post</button>
+    </form>
+  </section>
+
+  <section class="discussion-feed" id="discussionFeed"></section>
+
+  <script>
+    function containsProfanity(text) {
+  const bannedWords = [
+    "hate", "kill", "stupid", "dumb", "trash", "idiot", "fool", "ugly", "nonsense",
+    "hell", "damn", "shut up", "moron", "loser"
+  ];
+  const lower = text.toLowerCase();
+  return bannedWords.some(word => lower.includes(word));
+}
+    const form = document.getElementById('discussionForm');
+    form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const content = document.getElementById('postContent').value.trim();
+
+  if (!content) {
+    alert("⚠️ Post cannot be empty.");
+    return;
+  }
+
+  if (content.length > 500) {
+    alert("⚠️ Post too long. Please keep it under 500 characters.");
+    return;
+  }
+
+  if (containsProfanity(content)) {
+    alert("⚠️ Inappropriate language detected. Please revise your post.");
+    return;
+  }
+
+  const post = {
+    id: Date.now(),
+    name: user.name,
+    region: user.region,
+    content,
+    timestamp: new Date().toISOString(),
+    reactions: { '🔥': 0, '💡': 0, '❤️': 0 },
+    comments: []
+  };
+
+  posts.push(post);
+  localStorage.setItem('trendingPosts', JSON.stringify(posts));
+  document.getElementById('postContent').value = '';
+  renderPosts();
+});
+    const feed = document.getElementById('discussionFeed');
+    const user = JSON.parse(localStorage.getItem('africaUser')) || { name: 'Anonymous', region: 'central' };
+
+    let posts = JSON.parse(localStorage.getItem('trendingPosts')) || [];
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const content = document.getElementById('postContent').value.trim();
+      if (!content) return;
+
+      const post = {
+        id: Date.now(),
+        name: user.name,
+        region: user.region,
+        content,
+        timestamp: new Date().toISOString(),
+        reactions: { '🔥': 0, '💡': 0, '❤️': 0 },
+        comments: []
+      };
+
+      posts.push(post);
+      localStorage.setItem('trendingPosts', JSON.stringify(posts));
+      document.getElementById('postContent').value = '';
+      renderPosts();
+    });
+
+    function renderPosts() {
+      feed.innerHTML = '';
+      posts.slice().reverse().forEach(post => {
+        const time = new Date(post.timestamp).toLocaleString('en-ZA', {
+          weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+
+        const div = document.createElement('div');
+        div.className = 'discussion-post';
+        div.innerHTML = `
+          <strong>${post.name}</strong> from ${post.region.toUpperCase()}<br>
+          ${post.content}
+          <small>Posted: ${time}</small>
+          <div class="reactions">
+            <button onclick="react(${post.id}, '🔥')">🔥 ${post.reactions['🔥']}</button>
+            <button onclick="react(${post.id}, '💡')">💡 ${post.reactions['💡']}</button>
+            <button onclick="react(${post.id}, '❤️')">❤️ ${post.reactions['❤️']}</button>
+          </div>
+          <div class="comments">
+            <input type="text" placeholder="Add a comment..." onkeypress="addComment(event, ${post.id})"/>
+            <ul id="comments-${post.id}">
+              ${(post.comments || []).map(c => `<li>${c}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+        feed.appendChild(div);
+      });
+    }
+
+    window.react = function(id, emoji) {
+      const index = posts.findIndex(p => p.id === id);
+      if (index !== -1) {
+        posts[index].reactions[emoji]++;
+        localStorage.setItem('trendingPosts', JSON.stringify(posts));
+        renderPosts();
+      }
+    };
+
+    window.addComment = function(e, id) {
+  if (e.key === 'Enter') {
+    const comment = e.target.value.trim();
+
+    if (!comment) {
+      alert("⚠️ Comment cannot be empty.");
+      return;
+    }
+
+    if (comment.length > 200) {
+      alert("⚠️ Comment too long. Please keep it under 200 characters.");
+      return;
+    }
+
+    if (containsProfanity(comment)) {
+      alert("⚠️ Inappropriate language detected. Please revise your comment.");
+      return;
+    }
+
+    const index = posts.findIndex(p => p.id === id);
+    if (index !== -1) {
+      posts[index].comments.push(comment);
+      localStorage.setItem('trendingPosts', JSON.stringify(posts));
+      e.target.value = '';
+      renderPosts();
+    }
+  }
+};
+
+    renderPosts();
+  </script>
+    <!-- Footer -->
+  <footer class="main-footer">
+    <p>© 2025 Africa United. Celebrating creativity, unity, and pride across the continent.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Profile | Africa United</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fffef5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .main-nav {
+      background-color: #004d00;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1em 2em;
+      flex-wrap: wrap;
+    }
+
+    .nav-logo-img {
+      height: 3em;
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.2em;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 2em auto;
+      padding: 1em;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.05);
+    }
+
+    label {
+      display: block;
+      margin-top: 1em;
+      font-weight: bold;
+      color: #006400;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.8em;
+      margin-top: 0.5em;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    button {
+      margin-top: 2em;
+      background-color: #ffcc00;
+      color: #006400;
+      padding: 0.8em 1.4em;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #e6b800;
+    }
+
+    footer {
+      background-color: #004d00;
+      color: white;
+      text-align: center;
+      padding: 2em;
+      font-size: 0.9em;
+      margin-top: 3em;
+    }
+  </style>
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="nav-logo">
+      <a href="index.html">
+        <img src="logo.jpeg" alt="Africa United Logo" class="nav-logo-img" />
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="profile.html">View Profile</a></li>
+      <li><a href="publish.html">Publish</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h2>Edit Your Profile</h2>
+    <form id="editForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" />
+
+      <label for="bio">Bio</label>
+      <textarea id="bio" rows="4"></textarea>
+
+      <label for="badge">Badge</label>
+      <input type="text" id="badge" placeholder="e.g. Creator, Journalist" />
+
+      <label for="language">Language</label>
+      <select id="language">
+        <option value="English">English</option>
+        <option value="French">French</option>
+        <option value="Swahili">Swahili</option>
+        <option value="Arabic">Arabic</option>
+        <option value="Portuguese">Portuguese</option>
+      </select>
+
+      <label for="avatar">Avatar Image URL</label>
+      <input type="text" id="avatar" placeholder="Paste image URL here" />
+
+      <button type="submit">Save Changes</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 Africa United. Identity with pride.</p>
+  </footer>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) {
+        window.location.href = "auth.html";
+        return;
+      }
+
+      const uid = user.uid;
+      const doc = await db.collection('users').doc(uid).get();
+      if (!doc.exists) return;
+
+      const data = doc.data();
+      document.getElementById('username').value = data.username || "";
+      document.getElementById('bio').value = data.bio || "";
+      document.getElementById('badge').value = data.badge || "";
+      document.getElementById('language').value = data.language || "English";
+      document.getElementById('avatar').value = data.avatar || "";
+    });
+
+    document.getElementById('editForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = auth.currentUser;
+      if (!user) return;
+
+      const uid = user.uid;
+      const updates = {
+        username: document.getElementById('username').value.trim(),
+        bio: document.getElementById('bio').value.trim(),
+        badge: document.getElementById('badge').value.trim(),
+        language: document.getElementById('language').value,
+        avatar: document.getElementById('avatar').value.trim()
+      };
+
+      await db.collection('users').doc(uid).update(updates);
+      alert("✅ Profile updated successfully!");
+      window.location.href = "profile.html";
+    });
+  </script>
+</body>
+</html>

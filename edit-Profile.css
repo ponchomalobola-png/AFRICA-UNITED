@@ -1,0 +1,78 @@
+/* Base styles */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fefefe;
+  color: #222;
+  padding: 1em;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background-color: #006400;
+  color: white;
+  padding: 1em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header h2 {
+  font-size: 1.5em;
+  margin: 0;
+}
+
+select {
+  padding: 0.5em;
+  border-radius: 5px;
+  border: none;
+  font-weight: bold;
+}
+
+/* Form group */
+.form-group {
+  margin-top: 2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+label {
+  font-weight: bold;
+  color: #006400;
+}
+
+#badgeSelect {
+  padding: 0.6em;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+}
+
+/* Buttons */
+button {
+  background-color: #ffcc00;
+  color: #000;
+  border: none;
+  padding: 0.6em 1.2em;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 1em;
+}
+
+button:hover {
+  background-color: #ffd633;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  header h2 {
+    font-size: 1.2em;
+  }
+
+  button {
+    width: 100%;
+  }
+}

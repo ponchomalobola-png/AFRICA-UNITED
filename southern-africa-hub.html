@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Southern Africa Hub | Africa United</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="hubs.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="main-nav">
+    <div class="nav-logo">
+      <a href="index.html">
+        <img src="logo.jpeg" alt="Africa United Logo" class="nav-logo-img" />
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+       <li><a href="profile.html">Profile</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="trending-discussions.html">Discussions</a></li>
+      <li><a href="regional-hubs.html">Regional Hubs</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner -->
+  <section class="hub-banner">
+    <h2>Southern Africa Hub</h2>
+    <p>From Johannesburg to Lusaka, this hub amplifies bold voices and vibrant movements. Dive into dance, design, and digital activism rooted in pride and progress.</p>
+  </section>
+
+  <!-- Content -->
+  <section class="hub-section">
+    <h3>Featured Creators</h3>
+    <ul class="hub-list">
+      <li><strong>Thandi Mokoena</strong> – Choreographer and cultural curator spotlighting township stories</li>
+      <li><strong>Chipo Banda</strong> – Graphic designer and activist crafting visual campaigns for change</li>
+      <li><strong>Neo Dlamini</strong> – Podcast host and youth advocate building platforms for dialogue</li>
+    </ul>
+  <a href="join-and-publish.html?region=southern" class="hub-button">Join & Publish</a>
+  </section>
+<section class="hub-section">
+  <h3>Latest Submissions</h3>
+
+  <input type="text" id="search" placeholder="Search by keyword or category..." style="width:100%; padding:0.8em; margin-bottom:1em; border-radius:8px; border:1px solid #ccc;" />
+
+  <ul id="hub-feed" class="hub-list">
+    <!-- Submissions will be injected here -->
+  </ul>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const region = 'southern'; // 🔁 Change this per hub: 'east', 'north', 'southern', 'central'
+    const key = `submissions-${region}`;
+    const submissions = JSON.parse(localStorage.getItem(key)) || [];
+
+    const feed = document.getElementById('hub-feed');
+    const searchInput = document.getElementById('search');
+
+    function renderFeed(filtered) {
+      feed.innerHTML = '';
+      filtered.forEach(sub => {
+        const time = new Date(sub.timestamp).toLocaleString('en-ZA', {
+          weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+
+        const item = document.createElement('li');
+        item.innerHTML = `
+          <strong>${sub.name}</strong> — ${sub.category}<br>
+          <em>${sub.description}</em><br>
+          <small>Published: ${time}</small><br>
+          ${sub.imagePreview ? `<img src="${sub.imagePreview}" style="margin-top:0.5em; max-width:100%; border-radius:8px;" />` : ''}
+        `;
+        feed.appendChild(item);
+      });
+    }
+
+    renderFeed(submissions.reverse());
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.toLowerCase();
+      const filtered = submissions.filter(sub =>
+        sub.name.toLowerCase().includes(query) ||
+        sub.category.toLowerCase().includes(query) ||
+        sub.description.toLowerCase().includes(query)
+      );
+      renderFeed(filtered.reverse());
+    });
+  });
+</script>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <p>© 2025 Africa United. Celebrating creativity, unity, and pride across the continent.</p>
+  </footer>
+</body>
+</html>

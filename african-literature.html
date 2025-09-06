@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>African Literature | Africa United</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fffef5;
+    }
+
+    header, footer {
+      background-color: #004d00;
+      color: white;
+      padding: 1em 2em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-logo img {
+      height: 3em;
+      border-radius: 50%;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1em;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2em auto;
+      padding: 1em;
+    }
+
+    h2 {
+      color: #006400;
+      margin-bottom: 1em;
+      text-align: center;
+    }
+
+    .literature-card {
+      background: #fdf6e3;
+      border-radius: 12px;
+      padding: 1.5em;
+      margin-bottom: 1.5em;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .literature-card h3 {
+      margin-top: 0;
+      color: #004d00;
+    }
+
+    .literature-card p {
+      margin: 0.5em 0;
+      line-height: 1.6;
+    }
+
+    .literature-card small {
+      display: block;
+      margin-top: 0.5em;
+      color: #666;
+    }
+
+    footer p {
+      margin: 0 auto;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-logo"><a href="index.html"><img src="logo.jpeg" alt="Africa United Logo" /></a></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="regional-hubs.html">Regional Hubs</a></li>
+        <li><a href="submit-literature.html">Submit Literature</a></li>
+        <li><a href="edit-profile.html">Edit Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>🌍 African Literature</h2>
+    <div id="literatureFeed">Loading submissions...</div>
+  </main>
+
+  <footer>
+    <p>© 2025 Africa United. Celebrating stories, voices, and pride across the continent.</p>
+  </footer>
+
+  <script>
+    const feed = document.getElementById('literatureFeed');
+    const submissions = JSON.parse(localStorage.getItem('africanLiterature')) || [];
+
+    if (submissions.length === 0) {
+      feed.innerHTML = "<p>No literature submissions yet. Be the first to publish!</p>";
+    } else {
+      submissions.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      submissions.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'literature-card';
+        card.innerHTML = `
+          <h3>${item.title}</h3>
+          <p><strong>Author:</strong> ${item.author}</p>
+          <p><strong>Genre:</strong> ${item.genre}</p>
+          <p><strong>Excerpt:</strong> ${item.excerpt}</p>
+          <small>Published on ${new Date(item.timestamp).toLocaleDateString()}</small>
+        `;
+        feed.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Profile | Africa United</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fffef5;
+    }
+
+    header, footer {
+      background-color: #004d00;
+      color: white;
+      padding: 1em 2em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-logo img {
+      height: 3em;
+      border-radius: 50%;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1em;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 2em auto;
+      padding: 1em;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.05);
+    }
+
+    label {
+      display: block;
+      margin-top: 1em;
+      font-weight: bold;
+      color: #006400;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.8em;
+      margin-top: 0.5em;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    button {
+      margin-top: 2em;
+      background-color: #ffcc00;
+      color: #006400;
+      padding: 0.8em 1.4em;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #e6b800;
+    }
+
+    footer p {
+      margin: 0 auto;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-logo"><a href="index.html"><img src="logo.jpeg" alt="Africa United Logo" /></a></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="profile.html">View Profile</a></li>
+        <li><a href="african-literature.html">African Literature</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Edit Your Profile</h2>
+    <form id="editForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" />
+
+      <label for="bio">Bio</label>
+      <textarea id="bio" rows="4"></textarea>
+
+      <label for="badge">Badge</label>
+      <input type="text" id="badge" />
+
+      <label for="language">Language</label>
+      <select id="language">
+        <option value="English">English</option>
+        <option value="French">French</option>
+        <option value="Swahili">Swahili</option>
+        <option value="Arabic">Arabic</option>
+        <option value="Portuguese">Portuguese</option>
+      </select>
+
+      <label for="avatarUpload">Upload Avatar</label>
+      <input type="file" id="avatarUpload" accept="image/*" />
+
+      <button type="submit">Save Changes</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 Africa United. Identity with pride.</p>
+  </footer>
+
+  <script>
+    let avatarBase64 = "";
+
+    document.getElementById('avatarUpload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => avatarBase64 = reader.result;
+        reader.readAsDataURL(file);
+      }
+    });
+
+    const existing = JSON.parse(localStorage.getItem('africaUserProfile'));
+    if (existing) {
+      document.getElementById('username').value = existing.username || "";
+      document.getElementById('bio').value = existing.bio || "";
+      document.getElementById('badge').value = existing.badge || "";
+      document.getElementById('language').value = existing.language || "English";
+    }
+
+    document.getElementById('editForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const profile = {
+        username: document.getElementById('username').value.trim(),
+        bio: document.getElementById('bio').value.trim(),
+        badge: document.getElementById('badge').value.trim(),
+        language: document.getElementById('language').value,
+        avatar: avatarBase64 || (existing?.avatar || "")
+      };
+      localStorage.setItem('africaUserProfile', JSON.stringify(profile));
+      window.location.href = "profile.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Creator Dashboard | Africa United</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="creator-dashboard.css">
+</head>
+<body>
+  <header>
+    <h2 id="dashboardHeader">Creator Dashboard</h2>
+    <select onchange="switchLanguage(this.value)" id="languageSelect">
+      <option value="en">English</option>
+      <option value="sw">Swahili</option>
+      <option value="yo">Yoruba</option>
+      <option value="zu">isiZulu</option>
+      <option value="ha">Hausa</option>
+      <option value="am">Amharic</option>
+      <option value="sn">Shona</option>
+      <option value="bm">Bambara</option>
+      <option value="wo">Wolof</option>
+      <option value="ns">Northern Sotho</option>
+      <option value="tn">Setswana</option>
+    </select>
+    <button onclick="goBack()" id="backBtn">← Back</button>
+  </header>
+
+  <main>
+    <div class="metrics">
+      <div class="card"><h3 id="followersLabel">Followers</h3><p id="followersCount">0</p></div>
+      <div class="card"><h3 id="postsLabel">Posts</h3><p id="postsCount">0</p></div>
+      <div class="card"><h3 id="mentionsLabel">Mentions</h3><p id="mentionsCount">0</p></div>
+      <div class="card"><h3 id="likesLabel">Total Likes</h3><p id="likesCount">0</p></div>
+      <div class="card"><h3 id="commentsLabel">Total Comments</h3><p id="commentsCount">0</p></div>
+      <div class="card"><h3 id="engagementLabel">Engagement Rate</h3><p id="engagementRate">0%</p></div>
+      <div class="card"><h3 id="badgeLabel">Badge</h3><p id="badgeType">—</p></div>
+    </div>
+
+    <canvas id="badgeChart" width="400" height="200"></canvas>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-database.js"></script>
+  <script src="creator-dashboard.js"></script>
+</body>
+</html>

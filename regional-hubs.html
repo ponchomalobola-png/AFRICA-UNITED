@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Regional Hubs | Africa United</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="hubs.css" />
+  <style>
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5em;
+      margin-top: 2em;
+    }
+
+    .hub-card {
+      background: #fff8dc;
+      border-radius: 10px;
+      padding: 1.2em;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .hub-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .hub-card h4 {
+      margin: 0;
+      font-size: 1.2em;
+      color: #006400;
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+
+    .hub-card p {
+      margin-top: 0.6em;
+      font-size: 0.95em;
+      color: #444;
+    }
+
+    .hub-card a {
+      display: inline-block;
+      margin-top: 1em;
+      background-color: #ffcc00;
+      color: #006400;
+      padding: 0.5em 1em;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9em;
+    }
+
+    .hub-card a:hover {
+      background-color: #e6b800;
+    }
+
+    .flag {
+      width: 24px;
+      height: auto;
+      border-radius: 3px;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .map-preview {
+      text-align: center;
+      margin-top: 3em;
+    }
+
+    .map-preview img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="main-nav">
+    <div class="nav-logo">
+      <a href="index.html">
+        <img src="logo.jpeg" alt="Africa United Logo" class="nav-logo-img" />
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="trending-discussions.html">Discussions</a></li>
+      <li><a href="join-and-publish.html">Join and Publish</a></li>
+             <li><a href="african-literature.html">African Literature</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner -->
+  <section class="hub-banner">
+    <h2>Regional Hubs</h2>
+    <p>Explore Africa United’s vibrant regional communities — each one celebrating local creativity, unity, and pride. From West Africa’s rhythm to North Africa’s poetry, these hubs are alive with expression.</p>
+  </section>
+
+  <!-- Hub Grid -->
+  <section class="hub-section">
+    <h3>Choose Your Region</h3>
+    <div class="hub-grid">
+      <div class="hub-card">
+        <h4><img src="flags/west-africa.jpeg" alt="West Africa Flag" class="flag" /> West Africa</h4>
+        <p>Rhythm, fashion, and revolutionary art from Lagos to Dakar.</p>
+        <a href="west-africa-hub.html">Explore Hub</a>
+      </div>
+      <div class="hub-card">
+        <h4><img src="flags/east-africa.jpeg" alt="East Africa Flag" class="flag" /> East Africa</h4>
+        <p>Innovation, heritage, and visual storytelling from Nairobi to Addis Ababa.</p>
+        <a href="east-africa-hub.html">Explore Hub</a>
+      </div>
+      <div class="hub-card">
+        <h4><img src="flags/southern-africa.jpeg" alt="Southern Africa Flag" class="flag" /> Southern Africa</h4>
+        <p>Dance, design, and digital activism from Johannesburg to Lusaka.</p>
+        <a href="southern-africa-hub.html">Explore Hub</a>
+      </div>
+      <div class="hub-card">
+        <h4><img src="flags/north-africa.jpeg" alt="North Africa Flag" class="flag" /> North Africa</h4>
+        <p>Architecture, poetry, and cultural memory from Cairo to Casablanca.</p>
+        <a href="north-africa-hub.html">Explore Hub</a>
+      </div>
+      <div class="hub-card">
+        <h4><img src="flags/central-africa.jpeg" alt="Central Africa Flag" class="flag" /> Central Africa</h4>
+        <p>Sound, resistance, and raw creativity from Kinshasa to Yaoundé.</p>
+        <a href="central-africa-hub.html">Explore Hub</a>
+      </div>
+    </div>
+
+    <div class="map-preview">
+      <h3 style="margin-top: 3em; color: #006400;">Africa Map Preview</h3>
+      <img src="Map/africa-map.jpg" alt="Africa Regional Map" />
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <p>© 2025 Africa United. Celebrating creativity, unity, and pride across the continent.</p>
+  </footer>
+</body>
+</html>
